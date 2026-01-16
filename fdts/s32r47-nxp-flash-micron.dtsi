@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR BSD-3-Clause)
+/*
+ * Copyright 2025 NXP
+ */
+
+&qspi {
+	micron_memory: mt25qu512abb@0 {
+		compatible = "mt25qu512a", "jedec,spi-nor";
+		spi-max-frequency = <133000000>;
+		spi-tx-bus-width = <1>;
+		spi-rx-bus-width = <4>;
+		reg = <0>;
+
+		partitions {
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			m7-software@0 {
+				label = "M7-Software";
+				reg = <0x0 0x1350000>;
+			};
+
+			boot-info@1350000 {
+				label = "BL2-SW-INFO";
+				reg = <0x1350000 0x10000>;
+			};
+
+			boot@1360000 {
+				label = "BL2";
+				reg = <0x1360000 0xc0000>;
+			};
+
+			fip@1420000 {
+				label = "FIP";
+				reg = <0x1420000 0x100000>;
+			};
+
+			boot-env@1520000 {
+				label = "U-Boot-Env";
+				reg = <0x1520000 0x10000>;
+			};
+
+			kernel@1530000 {
+				label = "Kernel";
+				reg = <0x1530000 0xF80000>;
+			};
+
+			dtb@24B0000 {
+				label = "DTB";
+				reg = <0x24B0000 0x10000>;
+			};
+
+			rootfs@24C0000 {
+				label = "Rootfs";
+				reg = <0x24C0000 0x1A40000>;
+			};
+		};
+	};
+};
